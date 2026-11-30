@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpDesk - Gerenciamento de Chamados</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="top-bar">
+            <h1>Painel de Chamados - HelpDesk API</h1>
+            <div class="top-actions">
+                <button id="btn-abrir-usuario" class="btn-secondary">👤 Novo Usuário</button>
+                <button id="btn-abrir-modal" class="btn-primary">+ Novo Chamado</button>
+            </div>
+        </header>
+
+        <section id="chamados-lista">
+            <h2>Chamados Recentes</h2>
+            <div id="tickets-list" class="tickets-container"></div>
+        </section>
+    </div>
+
+        <div id="modal-usuario" class="modal">
+            <div class="modal-content">
+                <span id="btn-fechar-usuario" class="btn-fechar-modal">&times;</span>
+                <h2>Cadastrar Novo Usuário</h2>
+                <form id="user-form">
+                    <input type="text" id="user-name" placeholder="Nome Completo" required>
+                    <input type="email" id="user-email" placeholder="E-mail" required>
+                    <input type="password" id="user-password" placeholder="Senha" required>
+                    <select id="user-role">
+                        <option value="client">Cliente</option>
+                        <option value="technician">Técnico</option>
+                    </select>
+                    <button type="submit" class="btn-submit">Salvar Usuário</button>
+                </form>
+            </div>
+        </div>
+
+    <div id="modal-chamado" class="modal">
+        <div class="modal-content">
+            <span class="btn-fechar-modal">&times;</span>
+            <h2>Abrir Novo Chamado</h2>
+            <form id="ticket-form">
+                <input type="text" id="title" placeholder="Título do Chamado" required>
+                <textarea id="description" placeholder="Descrição do Problema" rows="4" required></textarea>
+                <select id="priority">
+                    <option value="low">Baixa</option>
+                    <option value="medium">Média</option>
+                    <option value="high">Alta</option>
+                </select>
+                <input type="number" id="client_id" placeholder="ID do Cliente" required>
+                <button type="submit" class="btn-submit">Salvar Chamado</button>
+            </form>
+        </div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
