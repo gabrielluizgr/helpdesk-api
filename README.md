@@ -22,3 +22,28 @@ Sistema web e API REST para gerenciamento de chamados técnicos (tickets), contr
    ```bash
    git clone [https://github.com/gabrielluizgr/helpdesk-api.git](https://github.com/gabrielluizgr/helpdesk-api.git)
    cd helpdesk-api
+
+2. Crie e ative o ambiente virtual
+   ```bash
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+
+3. Instale as dependências e aplique as migrações:
+   ```bash
+   pip install -r requirements.txt
+   alembic upgrade head
+   
+4. Inicie o servidor:
+   ```bash
+   uvicorn app.main:app --reload
+
+5. Acesse `http://127.0.0.1:8000` para a interface web ou `http://127.0.0.1:8000/docs` para a documentação interativa (Swagger).
+
+## Principais Endpoints
+
+- Método (POST) Rota (/users) Descrição (Cria um novo usuário)
+- Método (GET) Rota (/users) Descrição (Lista os usuários cadastrados)
+- Método (POST) Rota (/tickets) Descrição (Cria um novo chamado)
+- Método (GET) Rota (/tickets) Descrição (Lista os tickets com filtros)
+- Método (PATCH) Rota (/tickets/{ticket_id) Descrição (Atualiza parcialmente os campos de algum chamado e registra histórico)
+- Método (DELETE) Rota (/tickets/{ticket_id) Descrição (Remove um chamado)
